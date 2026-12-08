@@ -212,7 +212,7 @@
   content.appendChild(btnDelete);
 
   let currentMediaUrl = null, currentImageObj = null;
-  let zoomLevel = 1, noiseIntensity = 12, offsetX = 0, offsetY = 0;
+  let zoomLevel = 1, noiseIntensity = 12, blurIntensity = 0, offsetX = 0, offsetY = 0;
   let resolution = { width: 720, height: 1280 };
   const baseMaxOffset = 60;
 
@@ -412,10 +412,15 @@
   });
   content.appendChild(zoomCtrl);
 
-  let noiseCtrl = createStepControl('✦', 'Ruído', 0, 60, 1, noiseIntensity, val => {
+  let noiseCtrl = createStepControl('✦', 'Ruído', 0, 100, 1, noiseIntensity, val => {
     noiseIntensity = val;
   });
   content.appendChild(noiseCtrl);
+
+  let blurCtrl = createStepControl('◐', 'Embaçar', 0, 100, 1, blurIntensity, val => {
+    blurIntensity = val;
+  });
+  content.appendChild(blurCtrl);
 
   async function startImageStream() {
     let videoEl = document.querySelector('video#main-video');
@@ -448,6 +453,7 @@
           jY += (Math.random() - 0.5) * 0.2;
         }
         ctx.save();
+        ctx.filter = blurIntensity > 0 ? 'blur(' + (blurIntensity * 0.12).toFixed(2) + 'px)' : 'none';
         ctx.translate(w / 2, h / 2);
         ctx.scale(zoomLevel, zoomLevel);
         ctx.translate(-w / 2, -h / 2);
