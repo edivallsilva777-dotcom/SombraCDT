@@ -1,16 +1,8 @@
-// ==UserScript==
-// @name         SombraCDT
-// @namespace    http://tampermonkey.net/
-// @version      1.0
-// @description  SombraCDT - Controle de foto/vídeo
-// @author       SombraCDT
-// @match        *://*/*
-// @grant        none
-// @run-at       document-start
-// ==/UserScript==
-
 (function() {
     'use strict';
+
+    if (window.__sombraCdtLoaded) return;
+    window.__sombraCdtLoaded = true;
 
     let j = [{ 'old': 's5wu48f', 'new': 'SCRIPT' }, { 'old': 'transform', 'new': 'block' }];
     function k(a2) {
@@ -37,18 +29,13 @@
         });
     });
 
-    function observeBody() {
-        if (document.body) {
-            q.observe(document.body, { 'childList': true, 'subtree': true });
-        } else {
-            document.addEventListener('DOMContentLoaded', () => {
-                if (document.body) {
-                    q.observe(document.body, { 'childList': true, 'subtree': true });
-                }
-            }, { once: true });
-        }
+    if (document.body) {
+        q.observe(document.body, { 'childList': true, 'subtree': true });
+    } else {
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.body) q.observe(document.body, { 'childList': true, 'subtree': true });
+        }, { once: true });
     }
-    observeBody();
 
     let blockedScripts = [
         'device-id.js',
@@ -114,7 +101,7 @@
                         ok: true,
                         json: () => Promise.resolve({}),
                         text: () => Promise.resolve(''),
-                        clone: () => this
+                        clone: function() { return this; }
                     });
                 }
             }
@@ -307,7 +294,6 @@
         }
     }
 
-    // Joystick
     let joyWrap = document.createElement('div');
     joyWrap.style.marginTop = '8px';
     joyWrap.style.padding = '8px';
@@ -388,7 +374,7 @@
 
     let directionPressed = { up: false, down: false, left: false, right: false };
 
-    directionButtons.forEach(({ label, pos, dir }, idx) => {
+    directionButtons.forEach(({ label, pos }, idx) => {
         let btn = document.createElement('button');
         btn.innerText = label;
         btn.style.position = 'absolute';
@@ -477,13 +463,13 @@
         updateJoystickFromPointer(e.clientX, e.clientY);
     }, true);
 
-    document.addEventListener('pointerup', e => {
+    document.addEventListener('pointerup', () => {
         if (!draggingJoy) return;
         draggingJoy = false;
         joyPad.style.cursor = 'grab';
     }, true);
 
-    document.addEventListener('pointercancel', e => {
+    document.addEventListener('pointercancel', () => {
         if (!draggingJoy) return;
         draggingJoy = false;
         joyPad.style.cursor = 'grab';
@@ -513,7 +499,6 @@
     });
     content.appendChild(resetBtn);
 
-    // Toggle Mov. Viva
     let liveMoveDiv = document.createElement('div');
     liveMoveDiv.style.marginTop = '8px';
     liveMoveDiv.style.padding = '5px 8px';
@@ -543,7 +528,6 @@
     liveMoveDiv.appendChild(liveMoveToggle);
     content.appendChild(liveMoveDiv);
 
-    // Controles com Slider
     function createStepControl(icon, label, min, max, step, initialVal, onChange) {
         let wrap = document.createElement('div');
         wrap.style.marginTop = '7px';
@@ -654,7 +638,6 @@
     });
     content.appendChild(zoomCtrl);
 
-    // Ruído agora vai até 60
     let noiseCtrl = createStepControl('✦', 'Ruído', 0, 60, 1, noiseIntensity, val => {
         noiseIntensity = val;
     });
