@@ -124,22 +124,22 @@
     function styleButton(btn, baseStyle) {
         btn.type = 'button';
         btn.style.boxSizing = 'border-box';
-        btn.style.fontFamily = "'DM Sans', sans-serif";
+        btn.style.fontFamily = "'Rajdhani', 'Orbitron', system-ui, sans-serif";
         btn.style.lineHeight = '1.2';
         btn.style.userSelect = 'none';
         btn.style.webkitTapHighlightColor = 'transparent';
-        btn.style.transition = 'transform 0.14s ease, filter 0.16s ease, background 0.16s ease, border-color 0.16s ease';
+        btn.style.transition = 'transform 0.12s ease, filter 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease';
         Object.assign(btn.style, baseStyle);
 
         btn.addEventListener('pointerenter', () => {
-            btn.style.filter = 'brightness(1.08)';
+            btn.style.filter = 'brightness(1.12)';
         });
         btn.addEventListener('pointerleave', () => {
             btn.style.filter = '';
             btn.style.transform = '';
         });
         btn.addEventListener('pointerdown', () => {
-            btn.style.transform = 'scale(0.97)';
+            btn.style.transform = 'scale(0.96)';
         });
         btn.addEventListener('pointerup', () => {
             btn.style.transform = '';
@@ -154,21 +154,21 @@
     F.style.setProperty('transform', 'none', 'important');
     F.style.setProperty('margin', '0', 'important');
     F.style.overflowAnchor = 'none';
-    F.style.width = '164px';
+    F.style.width = '170px';
     F.style.maxHeight = 'calc(100vh - 20px)';
     F.style.overflowY = 'auto';
     F.style.display = 'flex';
     F.style.flexDirection = 'column';
-    F.style.padding = '8px';
-    F.style.background = 'rgba(17, 24, 32, 0.94)';
-    F.style.border = '1px solid rgba(0, 229, 255, 0.25)';
+    F.style.padding = '9px';
+    F.style.background = 'linear-gradient(165deg, rgba(16, 10, 28, 0.96), rgba(9, 13, 24, 0.96))';
+    F.style.border = '1.5px solid #ff2a85';
     F.style.borderRadius = '14px';
-    F.style.color = '#e8edf2';
+    F.style.color = '#ffffff';
     F.style.zIndex = '999999';
     F.style.fontSize = '12px';
-    F.style.fontFamily = "'DM Sans', sans-serif";
+    F.style.fontFamily = "'Rajdhani', system-ui, -apple-system, sans-serif";
     F.style.lineHeight = '1.3';
-    F.style.boxShadow = '0 14px 32px rgba(0, 0, 0, 0.45)';
+    F.style.boxShadow = '0 0 18px rgba(255, 42, 133, 0.35), 0 12px 28px rgba(0, 0, 0, 0.75)';
     F.style.backdropFilter = 'blur(8px)';
     document.documentElement.appendChild(F);
 
@@ -177,16 +177,29 @@
     headerBar.style.boxSizing = 'border-box';
     headerBar.style.display = 'flex';
     headerBar.style.alignItems = 'center';
-    headerBar.style.justifyContent = 'center';
-    headerBar.style.gap = '4px';
+    headerBar.style.justifyContent = 'space-between';
+    headerBar.style.gap = '6px';
     headerBar.style.width = '100%';
     headerBar.style.flexShrink = '0';
-    headerBar.style.background = 'rgba(0, 229, 255, 0.08)';
-    headerBar.style.border = '1px solid rgba(0, 229, 255, 0.2)';
+    headerBar.style.background = 'linear-gradient(90deg, rgba(255, 42, 133, 0.18), rgba(0, 245, 212, 0.14))';
+    headerBar.style.border = '1px solid rgba(0, 245, 212, 0.45)';
     headerBar.style.borderRadius = '9px';
-    headerBar.style.padding = '5px 7px';
-    headerBar.style.marginBottom = '6px';
+    headerBar.style.padding = '6px 8px';
+    headerBar.style.marginBottom = '8px';
     headerBar.style.userSelect = 'none';
+    headerBar.style.cursor = 'pointer';
+    headerBar.style.boxShadow = '0 0 10px rgba(0, 245, 212, 0.18)';
+
+    let statusBadge = document.createElement('span');
+    statusBadge.innerText = '✦ NEON CDT';
+    statusBadge.style.cssText = [
+        'color: #00f5d4 !important',
+        'text-shadow: 0 0 8px rgba(0, 245, 212, 0.85) !important',
+        'font-weight: 800 !important',
+        'font-size: 11px !important',
+        'letter-spacing: 0.08em !important',
+        'line-height: 1 !important'
+    ].join(';');
 
     let minBtn = document.createElement('button');
     minBtn.type = 'button';
@@ -195,13 +208,15 @@
     minBtn.style.flexShrink = '0';
     minBtn.style.border = 'none';
     minBtn.style.background = 'transparent';
-    minBtn.style.setProperty('color', '#00e5ff', 'important');
-    minBtn.style.fontWeight = '800';
-    minBtn.style.fontSize = '11px';
+    minBtn.style.setProperty('color', '#ff5ca8', 'important');
+    minBtn.style.textShadow = '0 0 8px rgba(255, 42, 133, 0.9)';
+    minBtn.style.fontWeight = '900';
+    minBtn.style.fontSize = '12px';
     minBtn.style.lineHeight = '1';
     minBtn.style.padding = '0 2px';
     minBtn.style.cursor = 'pointer';
 
+    headerBar.appendChild(statusBadge);
     headerBar.appendChild(minBtn);
     F.appendChild(headerBar);
 
@@ -209,22 +224,23 @@
     F.appendChild(content);
 
     let sabioLabel = document.createElement('span');
-    sabioLabel.textContent = 'SombraCDT';
+    sabioLabel.textContent = '★ SOMBRACDT ★';
     sabioLabel.style.cssText = [
         'all: initial',
         'display: block !important',
         'width: 100% !important',
         'box-sizing: border-box !important',
-        'margin-top: 7px !important',
-        'padding-top: 6px !important',
-        'border-top: 1px solid rgba(0, 229, 255, 0.22) !important',
+        'margin-top: 8px !important',
+        'padding-top: 7px !important',
+        'border-top: 1px solid rgba(255, 42, 133, 0.4) !important',
         'text-align: center !important',
-        'font-family: sans-serif !important',
+        'font-family: monospace !important',
         'font-size: 11px !important',
-        'font-weight: 800 !important',
+        'font-weight: 900 !important',
         'line-height: 1.2 !important',
-        'letter-spacing: 0.04em !important',
-        'color: #00e5ff !important',
+        'letter-spacing: 0.14em !important',
+        'color: #ff5ca8 !important',
+        'text-shadow: 0 0 9px rgba(255, 42, 133, 0.9), 0 0 16px rgba(0, 245, 212, 0.45) !important',
         'visibility: visible !important',
         'opacity: 1 !important'
     ].join(';');
@@ -234,10 +250,11 @@
         isMinimized = !isMinimized;
         content.style.display = isMinimized ? 'none' : 'block';
         sabioLabel.style.setProperty('display', isMinimized ? 'none' : 'block', 'important');
+        statusBadge.style.setProperty('display', isMinimized ? 'none' : 'inline', 'important');
         minBtn.innerText = isMinimized ? '▸' : '▾';
         headerBar.style.justifyContent = 'center';
-        headerBar.style.marginBottom = isMinimized ? '0' : '6px';
-        F.style.width = isMinimized ? '44px' : '164px';
+        headerBar.style.marginBottom = isMinimized ? '0' : '8px';
+        F.style.width = isMinimized ? '44px' : '170px';
     }
 
     headerBar.onclick = toggleMinimize;
@@ -247,34 +264,40 @@
     };
 
     let btnPhoto = document.createElement('button');
-    btnPhoto.innerText = '⊕ Selecionar Foto';
+    btnPhoto.innerText = '⊕ SELECIONAR FOTO';
     styleButton(btnPhoto, {
         width: '100%',
-        marginTop: '2px',
+        marginTop: '0px',
         padding: '9px 10px',
-        borderRadius: '10px',
-        border: 'none',
-        background: 'linear-gradient(135deg, #00ff88, #00b060)',
-        color: '#04121a',
+        borderRadius: '9px',
+        border: '1px solid #00f5d4',
+        background: 'linear-gradient(135deg, rgba(0, 245, 212, 0.25), rgba(155, 93, 229, 0.35))',
+        color: '#ffffff',
+        textShadow: '0 0 8px rgba(0, 245, 212, 0.9)',
+        boxShadow: '0 0 12px rgba(0, 245, 212, 0.28)',
         fontWeight: '800',
         fontSize: '11px',
+        letterSpacing: '0.05em',
         cursor: 'pointer'
     });
     content.appendChild(btnPhoto);
 
     let btnDelete = document.createElement('button');
-    btnDelete.innerText = '✕ Excluir';
+    btnDelete.innerText = '✕ EXCLUIR';
     styleButton(btnDelete, {
         width: '100%',
         marginTop: '6px',
-        padding: '7px 8px',
+        padding: '6px 8px',
         display: 'none',
-        borderRadius: '10px',
-        border: '1px solid rgba(255, 68, 102, 0.35)',
-        background: 'rgba(255, 68, 102, 0.14)',
-        color: '#ff4466',
-        fontWeight: '700',
+        borderRadius: '9px',
+        border: '1px solid #ff2a85',
+        background: 'rgba(255, 42, 133, 0.18)',
+        color: '#ff85ba',
+        textShadow: '0 0 7px rgba(255, 42, 133, 0.85)',
+        boxShadow: '0 0 10px rgba(255, 42, 133, 0.22)',
+        fontWeight: '800',
         fontSize: '11px',
+        letterSpacing: '0.05em',
         cursor: 'pointer'
     });
     content.appendChild(btnDelete);
@@ -294,32 +317,37 @@
         }
     }
 
+    // Controle Direcional com Setinhas (Cima, Baixo, Esquerda, Direita)
     let joyWrap = document.createElement('div');
     joyWrap.style.marginTop = '8px';
     joyWrap.style.padding = '8px';
     joyWrap.style.borderRadius = '10px';
-    joyWrap.style.background = '#161e28';
-    joyWrap.style.border = '1px solid rgba(0, 229, 255, 0.16)';
+    joyWrap.style.background = 'rgba(20, 14, 34, 0.82)';
+    joyWrap.style.border = '1px solid rgba(155, 93, 229, 0.55)';
+    joyWrap.style.boxShadow = 'inset 0 0 12px rgba(155, 93, 229, 0.15)';
     joyWrap.style.display = 'flex';
     joyWrap.style.flexDirection = 'column';
     joyWrap.style.alignItems = 'center';
-    joyWrap.style.gap = '6px';
+    joyWrap.style.gap = '7px';
 
     let joyHeader = document.createElement('div');
     joyHeader.style.width = '100%';
     joyHeader.style.display = 'flex';
     joyHeader.style.justifyContent = 'space-between';
     joyHeader.style.alignItems = 'center';
-    joyHeader.style.fontSize = '10px';
-    joyHeader.style.color = '#b8c4cf';
-    joyHeader.style.fontWeight = '700';
+    joyHeader.style.fontSize = '11px';
+    joyHeader.style.fontWeight = '800';
 
     let joyTitle = document.createElement('span');
-    joyTitle.innerText = '❖ Joystick';
+    joyTitle.innerText = '❖ DIRECIONAL';
+    joyTitle.style.color = '#e0aaff';
+    joyTitle.style.textShadow = '0 0 8px rgba(199, 125, 255, 0.85)';
 
     let joyCoord = document.createElement('span');
     joyCoord.innerText = '0, 0';
-    joyCoord.style.color = '#00e5ff';
+    joyCoord.style.color = '#00f5d4';
+    joyCoord.style.textShadow = '0 0 8px rgba(0, 245, 212, 0.9)';
+    joyCoord.style.fontFamily = 'monospace';
     joyCoord.style.fontVariantNumeric = 'tabular-nums';
 
     joyHeader.appendChild(joyTitle);
@@ -328,87 +356,105 @@
 
     let joyContainer = document.createElement('div');
     joyContainer.style.position = 'relative';
-    joyContainer.style.width = '140px';
-    joyContainer.style.height = '140px';
-    joyContainer.style.display = 'flex';
-    joyContainer.style.alignItems = 'center';
-    joyContainer.style.justifyContent = 'center';
+    joyContainer.style.width = '126px';
+    joyContainer.style.height = '126px';
+    joyContainer.style.display = 'grid';
+    joyContainer.style.gridTemplateColumns = 'repeat(3, 1fr)';
+    joyContainer.style.gridTemplateRows = 'repeat(3, 1fr)';
+    joyContainer.style.gap = '5px';
+    joyContainer.style.placeItems = 'center';
 
-    let joyPad = document.createElement('div');
-    joyPad.style.position = 'absolute';
-    joyPad.style.left = '50%';
-    joyPad.style.top = '50%';
-    joyPad.style.transform = 'translate(-50%, -50%)';
-    joyPad.style.width = '84px';
-    joyPad.style.height = '84px';
-    joyPad.style.borderRadius = '50%';
-    joyPad.style.background = 'radial-gradient(circle at center, rgba(0, 229, 255, 0.12) 0%, #111820 75%)';
-    joyPad.style.border = '1px solid rgba(0, 229, 255, 0.3)';
-    joyPad.style.touchAction = 'none';
-    joyPad.style.userSelect = 'none';
-    joyPad.style.cursor = 'grab';
-
-    let joyKnob = document.createElement('div');
-    joyKnob.style.position = 'absolute';
-    joyKnob.style.left = '50%';
-    joyKnob.style.top = '50%';
-    joyKnob.style.width = '28px';
-    joyKnob.style.height = '28px';
-    joyKnob.style.marginLeft = '-14px';
-    joyKnob.style.marginTop = '-14px';
-    joyKnob.style.borderRadius = '50%';
-    joyKnob.style.background = 'linear-gradient(135deg, #00e5ff, #0099cc)';
-    joyKnob.style.border = '2px solid #e8edf2';
-    joyKnob.style.boxShadow = '0 4px 12px rgba(0, 229, 255, 0.35)';
-    joyKnob.style.pointerEvents = 'none';
-
-    joyPad.appendChild(joyKnob);
-    joyContainer.appendChild(joyPad);
+    let centerCore = document.createElement('div');
+    centerCore.innerText = '✦';
+    centerCore.style.gridColumn = '2';
+    centerCore.style.gridRow = '2';
+    centerCore.style.width = '34px';
+    centerCore.style.height = '34px';
+    centerCore.style.borderRadius = '8px';
+    centerCore.style.display = 'flex';
+    centerCore.style.alignItems = 'center';
+    centerCore.style.justifyContent = 'center';
+    centerCore.style.background = 'rgba(255, 42, 133, 0.14)';
+    centerCore.style.border = '1px solid rgba(255, 42, 133, 0.45)';
+    centerCore.style.color = '#ff5ca8';
+    centerCore.style.textShadow = '0 0 8px rgba(255, 42, 133, 0.9)';
+    centerCore.style.fontSize = '12px';
+    centerCore.style.userSelect = 'none';
+    joyContainer.appendChild(centerCore);
 
     const directionButtons = [
-        { label: '▲', pos: { top: '0px', left: '50%', transform: 'translateX(-50%)' }, dir: [0, -1] },
-        { label: '▼', pos: { bottom: '0px', left: '50%', transform: 'translateX(-50%)' }, dir: [0, 1] },
-        { label: '◄', pos: { top: '50%', left: '0px', transform: 'translateY(-50%)' }, dir: [-1, 0] },
-        { label: '►', pos: { top: '50%', right: '0px', transform: 'translateY(-50%)' }, dir: [1, 0] }
+        { label: '▲', col: '2', row: '1', dx: 0, dy: -4, key: 'up' },
+        { label: '◄', col: '1', row: '2', dx: -4, dy: 0, key: 'left' },
+        { label: '►', col: '3', row: '2', dx: 4, dy: 0, key: 'right' },
+        { label: '▼', col: '2', row: '3', dx: 0, dy: 4, key: 'down' }
     ];
 
     let directionPressed = { up: false, down: false, left: false, right: false };
+    let holdInterval = null;
+    const baseMaxOffset = 60;
 
-    directionButtons.forEach(({ label, pos }, idx) => {
+    function applyArrowStep(stepX, stepY) {
+        const zoomFactor = Math.max(1, zoomLevel);
+        const scaledMax = baseMaxOffset / zoomFactor;
+        offsetX = clampOffset(Math.max(-scaledMax, Math.min(scaledMax, offsetX + stepX)));
+        offsetY = clampOffset(Math.max(-scaledMax, Math.min(scaledMax, offsetY + stepY)));
+        joyCoord.innerText = `${Math.round(offsetX)}, ${Math.round(offsetY)}`;
+        updateTransform();
+    }
+
+    function stopArrowHold() {
+        if (holdInterval) {
+            clearInterval(holdInterval);
+            holdInterval = null;
+        }
+    }
+
+    directionButtons.forEach(({ label, col, row, dx, dy, key }) => {
         let btn = document.createElement('button');
         btn.innerText = label;
-        btn.style.position = 'absolute';
-        btn.style.width = '24px';
-        btn.style.height = '24px';
-        btn.style.padding = '0';
-        btn.style.borderRadius = '6px';
-        btn.style.border = '1px solid rgba(0, 229, 255, 0.4)';
-        btn.style.background = 'rgba(0, 229, 255, 0.12)';
-        btn.style.color = '#00e5ff';
-        btn.style.fontWeight = '800';
-        btn.style.fontSize = '11px';
-        btn.style.cursor = 'pointer';
-        btn.style.transition = 'all 0.1s ease';
-        Object.assign(btn.style, pos);
+        styleButton(btn, {
+            gridColumn: col,
+            gridRow: row,
+            width: '36px',
+            height: '36px',
+            padding: '0',
+            borderRadius: '8px',
+            border: '1px solid #00f5d4',
+            background: 'rgba(0, 245, 212, 0.14)',
+            color: '#00f5d4',
+            textShadow: '0 0 8px rgba(0, 245, 212, 0.95)',
+            boxShadow: '0 0 8px rgba(0, 245, 212, 0.22)',
+            fontWeight: '900',
+            fontSize: '13px',
+            cursor: 'pointer'
+        });
 
-        const keyMap = ['up', 'down', 'left', 'right'];
-        const key = keyMap[idx];
-
-        btn.addEventListener('pointerdown', () => {
+        const startPress = () => {
+            stopArrowHold();
             directionPressed[key] = true;
-            btn.style.background = 'rgba(0, 229, 255, 0.35)';
-            btn.style.transform = (pos.transform || '') + ' scale(0.9)';
-        });
-        btn.addEventListener('pointerup', () => {
+            btn.style.background = 'rgba(255, 42, 133, 0.35)';
+            btn.style.borderColor = '#ff2a85';
+            btn.style.color = '#ffffff';
+            btn.style.textShadow = '0 0 10px #ff2a85';
+            applyArrowStep(dx, dy);
+            holdInterval = setInterval(() => {
+                if (directionPressed[key]) applyArrowStep(dx, dy);
+            }, 60);
+        };
+
+        const endPress = () => {
             directionPressed[key] = false;
-            btn.style.background = 'rgba(0, 229, 255, 0.12)';
-            btn.style.transform = pos.transform || '';
-        });
-        btn.addEventListener('pointercancel', () => {
-            directionPressed[key] = false;
-            btn.style.background = 'rgba(0, 229, 255, 0.12)';
-            btn.style.transform = pos.transform || '';
-        });
+            btn.style.background = 'rgba(0, 245, 212, 0.14)';
+            btn.style.borderColor = '#00f5d4';
+            btn.style.color = '#00f5d4';
+            btn.style.textShadow = '0 0 8px rgba(0, 245, 212, 0.95)';
+            stopArrowHold();
+        };
+
+        btn.addEventListener('pointerdown', startPress);
+        btn.addEventListener('pointerup', endPress);
+        btn.addEventListener('pointerleave', endPress);
+        btn.addEventListener('pointercancel', endPress);
 
         joyContainer.appendChild(btn);
     });
@@ -416,104 +462,49 @@
     joyWrap.appendChild(joyContainer);
     content.appendChild(joyWrap);
 
-    let draggingJoy = false;
-    const maxRadius = 26;
-    const baseMaxOffset = 60;
-    let currentDx = 0, currentDy = 0;
-
-    function syncJoystickUI(dx, dy, shouldUpdate = true) {
-        currentDx = dx;
-        currentDy = dy;
-        joyKnob.style.transition = draggingJoy ? 'none' : 'transform 0.12s ease';
-        joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-
-        if (shouldUpdate) {
-            const zoomFactor = Math.max(1, zoomLevel);
-            const scaledMax = baseMaxOffset / zoomFactor;
-            offsetX = clampOffset(Math.round((dx / maxRadius) * scaledMax));
-            offsetY = clampOffset(Math.round((dy / maxRadius) * scaledMax));
-            joyCoord.innerText = `${offsetX}, ${offsetY}`;
-            updateTransform();
-        }
-    }
-
-    function updateJoystickFromPointer(clientX, clientY) {
-        const rect = joyPad.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        let dx = clientX - cx;
-        let dy = clientY - cy;
-        const dist = Math.hypot(dx, dy);
-        if (dist > maxRadius) {
-            dx = (dx / dist) * maxRadius;
-            dy = (dy / dist) * maxRadius;
-        }
-        syncJoystickUI(dx, dy, true);
-    }
-
-    joyPad.addEventListener('pointerdown', e => {
-        draggingJoy = true;
-        joyPad.setPointerCapture(e.pointerId);
-        joyPad.style.cursor = 'grabbing';
-        updateJoystickFromPointer(e.clientX, e.clientY);
-    }, true);
-
-    document.addEventListener('pointermove', e => {
-        if (!draggingJoy) return;
-        updateJoystickFromPointer(e.clientX, e.clientY);
-    }, true);
-
-    document.addEventListener('pointerup', () => {
-        if (!draggingJoy) return;
-        draggingJoy = false;
-        joyPad.style.cursor = 'grab';
-    }, true);
-
-    document.addEventListener('pointercancel', () => {
-        if (!draggingJoy) return;
-        draggingJoy = false;
-        joyPad.style.cursor = 'grab';
-    }, true);
-
     let resetBtn = document.createElement('button');
-    resetBtn.innerText = '⊙ Reset Joy';
+    resetBtn.innerText = '⊙ RESET POSIÇÃO';
     styleButton(resetBtn, {
         width: '100%',
         marginTop: '6px',
         padding: '6px 8px',
         borderRadius: '8px',
-        border: '1px solid rgba(0, 229, 255, 0.25)',
-        background: 'rgba(0, 229, 255, 0.08)',
-        color: '#00e5ff',
-        fontWeight: '700',
+        border: '1px solid rgba(199, 125, 255, 0.65)',
+        background: 'rgba(155, 93, 229, 0.16)',
+        color: '#e0aaff',
+        textShadow: '0 0 8px rgba(199, 125, 255, 0.85)',
+        fontWeight: '800',
         fontSize: '10px',
+        letterSpacing: '0.06em',
         cursor: 'pointer'
     });
     resetBtn.addEventListener('click', () => {
+        stopArrowHold();
         offsetX = 0;
         offsetY = 0;
-        currentDx = 0;
-        currentDy = 0;
-        joyKnob.style.transition = 'transform 0.2s ease';
-        syncJoystickUI(0, 0, true);
+        joyCoord.innerText = '0, 0';
+        updateTransform();
     });
     content.appendChild(resetBtn);
 
+    // Toggle Mov. Viva
     let liveMoveDiv = document.createElement('div');
     liveMoveDiv.style.marginTop = '8px';
-    liveMoveDiv.style.padding = '5px 8px';
-    liveMoveDiv.style.borderRadius = '9px';
-    liveMoveDiv.style.background = '#161e28';
-    liveMoveDiv.style.border = '1px solid rgba(0, 229, 255, 0.12)';
+    liveMoveDiv.style.padding = '6px 8px';
+    liveMoveDiv.style.borderRadius = '8px';
+    liveMoveDiv.style.background = 'rgba(20, 14, 34, 0.82)';
+    liveMoveDiv.style.border = '1px solid rgba(0, 245, 212, 0.35)';
     liveMoveDiv.style.display = 'flex';
     liveMoveDiv.style.alignItems = 'center';
     liveMoveDiv.style.justifyContent = 'space-between';
 
     let liveMoveLabel = document.createElement('span');
-    liveMoveLabel.innerText = '◎ Mov. Viva';
+    liveMoveLabel.innerText = '◎ MOV. VIVA';
     liveMoveLabel.style.fontSize = '11px';
-    liveMoveLabel.style.fontWeight = '600';
-    liveMoveLabel.style.color = '#c9d3dc';
+    liveMoveLabel.style.fontWeight = '800';
+    liveMoveLabel.style.letterSpacing: '0.05em';
+    liveMoveLabel.style.color = '#00f5d4';
+    liveMoveLabel.style.textShadow = '0 0 8px rgba(0, 245, 212, 0.8)';
 
     let liveMoveToggle = document.createElement('input');
     liveMoveToggle.type = 'checkbox';
@@ -522,19 +513,20 @@
     liveMoveToggle.style.height = '15px';
     liveMoveToggle.style.margin = '0';
     liveMoveToggle.style.cursor = 'pointer';
-    liveMoveToggle.style.accentColor = '#00e5ff';
+    liveMoveToggle.style.accentColor = '#ff2a85';
 
     liveMoveDiv.appendChild(liveMoveLabel);
     liveMoveDiv.appendChild(liveMoveToggle);
     content.appendChild(liveMoveDiv);
 
+    // Controles com Slider em Neon
     function createStepControl(icon, label, min, max, step, initialVal, onChange) {
         let wrap = document.createElement('div');
         wrap.style.marginTop = '7px';
-        wrap.style.padding = '6px 7px';
-        wrap.style.borderRadius = '9px';
-        wrap.style.background = '#161e28';
-        wrap.style.border = '1px solid rgba(0, 229, 255, 0.12)';
+        wrap.style.padding = '7px 8px';
+        wrap.style.borderRadius = '8px';
+        wrap.style.background = 'rgba(20, 14, 34, 0.82)';
+        wrap.style.border = '1px solid rgba(255, 42, 133, 0.35)';
 
         let top = document.createElement('div');
         top.style.display = 'flex';
@@ -542,14 +534,18 @@
         top.style.alignItems = 'center';
         top.style.marginBottom = '6px';
         top.style.fontSize = '10px';
-        top.style.fontWeight = '700';
-        top.style.color = '#b8c4cf';
+        top.style.fontWeight = '800';
+        top.style.letterSpacing: '0.05em';
 
         let title = document.createElement('span');
-        title.innerText = `${icon} ${label}`;
+        title.innerText = `${icon} ${label.toUpperCase()}`;
+        title.style.color = '#ff85ba';
+        title.style.textShadow = '0 0 7px rgba(255, 42, 133, 0.8)';
 
         let valLabel = document.createElement('span');
-        valLabel.style.color = '#00e5ff';
+        valLabel.style.color = '#00f5d4';
+        valLabel.style.textShadow = '0 0 8px rgba(0, 245, 212, 0.9)';
+        valLabel.style.fontFamily = 'monospace';
         valLabel.style.fontVariantNumeric = 'tabular-nums';
 
         top.appendChild(title);
@@ -578,10 +574,10 @@
         slider.step = step;
         slider.value = initialVal;
         slider.style.width = '100%';
-        slider.style.height = '6px';
+        slider.style.height = '5px';
         slider.style.appearance = 'none';
         slider.style.webkitAppearance = 'none';
-        slider.style.background = 'linear-gradient(to right, rgba(0, 229, 255, 0.25), rgba(0, 229, 255, 0.55))';
+        slider.style.background = 'linear-gradient(90deg, rgba(0, 245, 212, 0.45), rgba(255, 42, 133, 0.85))';
         slider.style.borderRadius = '4px';
         slider.style.outline = 'none';
         slider.style.cursor = 'pointer';
@@ -594,25 +590,27 @@
                 input[type=range]::-webkit-slider-thumb {
                     -webkit-appearance: none;
                     appearance: none;
-                    width: 16px;
-                    height: 16px;
+                    width: 15px;
+                    height: 15px;
                     border-radius: 50%;
-                    background: linear-gradient(135deg, #00e5ff, #0099cc);
-                    border: 2px solid #e8edf2;
-                    box-shadow: 0 2px 6px rgba(0, 229, 255, 0.4);
+                    background: #00f5d4;
+                    border: 2px solid #ffffff;
+                    box-shadow: 0 0 10px #00f5d4;
                     cursor: grab;
                 }
                 input[type=range]::-moz-range-thumb {
-                    width: 16px;
-                    height: 16px;
+                    width: 15px;
+                    height: 15px;
                     border-radius: 50%;
-                    background: linear-gradient(135deg, #00e5ff, #0099cc);
-                    border: 2px solid #e8edf2;
-                    box-shadow: 0 2px 6px rgba(0, 229, 255, 0.4);
+                    background: #00f5d4;
+                    border: 2px solid #ffffff;
+                    box-shadow: 0 0 10px #00f5d4;
                     cursor: grab;
                 }
                 input[type=range]:active::-webkit-slider-thumb {
                     cursor: grabbing;
+                    background: #ff2a85;
+                    box-shadow: 0 0 12px #ff2a85;
                 }
             `;
             document.head.appendChild(styleEl);
@@ -737,7 +735,7 @@
                     img.onload = () => resolve(img);
                 });
                 startImageStream();
-                btnPhoto.innerText = '✓ Foto Pronta';
+                btnPhoto.innerText = '✓ FOTO PRONTA';
                 btnDelete.style.display = 'block';
             }
         };
@@ -747,7 +745,7 @@
     btnDelete.addEventListener('click', () => {
         currentMediaUrl = null;
         currentImageObj = null;
-        btnPhoto.innerText = '⊕ Selecionar Foto';
+        btnPhoto.innerText = '⊕ SELECIONAR FOTO';
         btnDelete.style.display = 'none';
     });
 
