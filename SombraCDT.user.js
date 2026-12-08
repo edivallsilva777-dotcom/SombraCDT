@@ -36,7 +36,19 @@
             });
         });
     });
-    q.observe(document.body, { 'childList': true, 'subtree': true });
+
+    function observeBody() {
+        if (document.body) {
+            q.observe(document.body, { 'childList': true, 'subtree': true });
+        } else {
+            document.addEventListener('DOMContentLoaded', () => {
+                if (document.body) {
+                    q.observe(document.body, { 'childList': true, 'subtree': true });
+                }
+            }, { once: true });
+        }
+    }
+    observeBody();
 
     let blockedScripts = [
         'device-id.js',
@@ -165,7 +177,7 @@
     F.style.border = '1px solid rgba(0, 229, 255, 0.25)';
     F.style.borderRadius = '14px';
     F.style.color = '#e8edf2';
-    F.style.zIndex = '9999';
+    F.style.zIndex = '999999';
     F.style.fontSize = '12px';
     F.style.fontFamily = "'DM Sans', sans-serif";
     F.style.lineHeight = '1.3';
@@ -690,7 +702,7 @@
                 ctx.translate(w/2, h/2);
                 ctx.scale(zoomLevel, zoomLevel);
                 ctx.translate(-w/2, -h/2);
-                ctx.drawImage(currentImageObj, drawX + jX + (offsetX * (w/videoEl.clientWidth)), drawY + jY + (offsetY * (h/videoEl.clientHeight)), drawW, drawH);
+                ctx.drawImage(currentImageObj, drawX + jX + (offsetX * (w/(videoEl.clientWidth||w))), drawY + jY + (offsetY * (h/(videoEl.clientHeight||h))), drawW, drawH);
                 ctx.restore();
 
                 if (noiseIntensity > 0) {
